@@ -3,8 +3,8 @@
 import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { acknowledgeSessionApiV1MemberSessionsSessionIdAcknowledgePost, authSessionApiV1AuthSessionGet, coachPasswordApiV1CoachPasswordPatch, coachProfileApiV1CoachProfileGet, completeApiV1MemberUploadsUploadIdCompletePost, dashboardApiV1MemberDashboardGet, detailApiV1MemberHistorySessionIdGet, draftApiV1CoachSessionsSessionIdFeedbackDraftPut, emailLinkApiV1AuthEmailLinkRequestPost, emailVerifyApiV1AuthEmailVerificationRequestPost, evaluationApiV1MemberSessionsSessionIdEvaluationGet, healthHealthGet, historyApiV1MemberHistoryGet, initiateApiV1MemberUploadsPost, linkConfirmApiV1AuthEmailLinkConfirmPost, liveHealthLiveGet, logoutApiV1AuthLogoutPost, memberDetailApiV1CoachRosterMemberIdGet, memberPasswordApiV1MemberPasswordPatch, memberProfileApiV1MemberProfileGet, memberSessionsApiV1CoachRosterMemberIdSessionsGet, modulesApiV1MemberTrainingModulesGet, type Options, overviewApiV1CoachOverviewGet, poseApiV1CoachSessionsSessionIdPoseGet, poseApiV1MemberSessionsSessionIdPoseGet, prepApiV1MemberTrainingPrepSlugGet, publishApiV1CoachSessionsSessionIdReviewsPost, readyHealthReadyGet, recordConfigApiV1MemberRecordConfigSlugGet, refreshApiV1AuthRefreshSessionPost, removeSessionApiV1MemberSessionsSessionIdDelete, resetConfirmApiV1AuthPasswordResetConfirmPost, resetRequestApiV1AuthPasswordResetRequestPost, retryApiV1MemberSessionsSessionIdFollowUpsPost, rosterApiV1CoachRosterGet, sessionDetailApiV1CoachSessionsSessionIdGet, sessionStatusApiV1MemberSessionsSessionIdGet, signInApiV1AuthSignInPost, signUpApiV1AuthSignUpPost, taskApiV1MemberFollowUpTasksTaskIdPatch, updateCoachProfileApiV1CoachProfilePatch, updateMemberProfileApiV1MemberProfilePatch, uploadSessionApiV1MemberSessionsPost, verifyConfirmApiV1AuthEmailVerificationConfirmPost, videoApiV1CoachSessionsSessionIdVideoGet, videoApiV1MemberSessionsSessionIdVideoGet } from '../sdk.gen';
-import type { AcknowledgeSessionApiV1MemberSessionsSessionIdAcknowledgePostData, AcknowledgeSessionApiV1MemberSessionsSessionIdAcknowledgePostError, AcknowledgeSessionApiV1MemberSessionsSessionIdAcknowledgePostResponse, AuthSessionApiV1AuthSessionGetData, AuthSessionApiV1AuthSessionGetResponse, CoachPasswordApiV1CoachPasswordPatchData, CoachPasswordApiV1CoachPasswordPatchError, CoachPasswordApiV1CoachPasswordPatchResponse, CoachProfileApiV1CoachProfileGetData, CoachProfileApiV1CoachProfileGetError, CoachProfileApiV1CoachProfileGetResponse, CompleteApiV1MemberUploadsUploadIdCompletePostData, CompleteApiV1MemberUploadsUploadIdCompletePostError, CompleteApiV1MemberUploadsUploadIdCompletePostResponse, DashboardApiV1MemberDashboardGetData, DashboardApiV1MemberDashboardGetError, DashboardApiV1MemberDashboardGetResponse, DetailApiV1MemberHistorySessionIdGetData, DetailApiV1MemberHistorySessionIdGetError, DetailApiV1MemberHistorySessionIdGetResponse, DraftApiV1CoachSessionsSessionIdFeedbackDraftPutData, DraftApiV1CoachSessionsSessionIdFeedbackDraftPutError, DraftApiV1CoachSessionsSessionIdFeedbackDraftPutResponse, EmailLinkApiV1AuthEmailLinkRequestPostData, EmailLinkApiV1AuthEmailLinkRequestPostError, EmailLinkApiV1AuthEmailLinkRequestPostResponse, EmailVerifyApiV1AuthEmailVerificationRequestPostData, EmailVerifyApiV1AuthEmailVerificationRequestPostError, EmailVerifyApiV1AuthEmailVerificationRequestPostResponse, EvaluationApiV1MemberSessionsSessionIdEvaluationGetData, EvaluationApiV1MemberSessionsSessionIdEvaluationGetError, EvaluationApiV1MemberSessionsSessionIdEvaluationGetResponse, HealthHealthGetData, HistoryApiV1MemberHistoryGetData, HistoryApiV1MemberHistoryGetError, HistoryApiV1MemberHistoryGetResponse, InitiateApiV1MemberUploadsPostData, InitiateApiV1MemberUploadsPostError, InitiateApiV1MemberUploadsPostResponse, LinkConfirmApiV1AuthEmailLinkConfirmPostData, LinkConfirmApiV1AuthEmailLinkConfirmPostError, LinkConfirmApiV1AuthEmailLinkConfirmPostResponse, LiveHealthLiveGetData, LogoutApiV1AuthLogoutPostData, LogoutApiV1AuthLogoutPostResponse, MemberDetailApiV1CoachRosterMemberIdGetData, MemberDetailApiV1CoachRosterMemberIdGetError, MemberDetailApiV1CoachRosterMemberIdGetResponse, MemberPasswordApiV1MemberPasswordPatchData, MemberPasswordApiV1MemberPasswordPatchError, MemberPasswordApiV1MemberPasswordPatchResponse, MemberProfileApiV1MemberProfileGetData, MemberProfileApiV1MemberProfileGetError, MemberProfileApiV1MemberProfileGetResponse, MemberSessionsApiV1CoachRosterMemberIdSessionsGetData, MemberSessionsApiV1CoachRosterMemberIdSessionsGetError, MemberSessionsApiV1CoachRosterMemberIdSessionsGetResponse, ModulesApiV1MemberTrainingModulesGetData, ModulesApiV1MemberTrainingModulesGetError, ModulesApiV1MemberTrainingModulesGetResponse, OverviewApiV1CoachOverviewGetData, OverviewApiV1CoachOverviewGetError, OverviewApiV1CoachOverviewGetResponse, PoseApiV1CoachSessionsSessionIdPoseGetData, PoseApiV1CoachSessionsSessionIdPoseGetError, PoseApiV1CoachSessionsSessionIdPoseGetResponse, PoseApiV1MemberSessionsSessionIdPoseGetData, PoseApiV1MemberSessionsSessionIdPoseGetError, PoseApiV1MemberSessionsSessionIdPoseGetResponse, PrepApiV1MemberTrainingPrepSlugGetData, PrepApiV1MemberTrainingPrepSlugGetError, PrepApiV1MemberTrainingPrepSlugGetResponse, PublishApiV1CoachSessionsSessionIdReviewsPostData, PublishApiV1CoachSessionsSessionIdReviewsPostError, PublishApiV1CoachSessionsSessionIdReviewsPostResponse, ReadyHealthReadyGetData, RecordConfigApiV1MemberRecordConfigSlugGetData, RecordConfigApiV1MemberRecordConfigSlugGetError, RecordConfigApiV1MemberRecordConfigSlugGetResponse, RefreshApiV1AuthRefreshSessionPostData, RefreshApiV1AuthRefreshSessionPostResponse, RemoveSessionApiV1MemberSessionsSessionIdDeleteData, RemoveSessionApiV1MemberSessionsSessionIdDeleteError, RemoveSessionApiV1MemberSessionsSessionIdDeleteResponse, ResetConfirmApiV1AuthPasswordResetConfirmPostData, ResetConfirmApiV1AuthPasswordResetConfirmPostError, ResetConfirmApiV1AuthPasswordResetConfirmPostResponse, ResetRequestApiV1AuthPasswordResetRequestPostData, ResetRequestApiV1AuthPasswordResetRequestPostError, ResetRequestApiV1AuthPasswordResetRequestPostResponse, RetryApiV1MemberSessionsSessionIdFollowUpsPostData, RetryApiV1MemberSessionsSessionIdFollowUpsPostError, RetryApiV1MemberSessionsSessionIdFollowUpsPostResponse, RosterApiV1CoachRosterGetData, RosterApiV1CoachRosterGetError, RosterApiV1CoachRosterGetResponse, SessionDetailApiV1CoachSessionsSessionIdGetData, SessionDetailApiV1CoachSessionsSessionIdGetError, SessionDetailApiV1CoachSessionsSessionIdGetResponse, SessionStatusApiV1MemberSessionsSessionIdGetData, SessionStatusApiV1MemberSessionsSessionIdGetError, SessionStatusApiV1MemberSessionsSessionIdGetResponse, SignInApiV1AuthSignInPostData, SignInApiV1AuthSignInPostError, SignInApiV1AuthSignInPostResponse, SignUpApiV1AuthSignUpPostData, SignUpApiV1AuthSignUpPostError, SignUpApiV1AuthSignUpPostResponse, TaskApiV1MemberFollowUpTasksTaskIdPatchData, TaskApiV1MemberFollowUpTasksTaskIdPatchError, TaskApiV1MemberFollowUpTasksTaskIdPatchResponse, UpdateCoachProfileApiV1CoachProfilePatchData, UpdateCoachProfileApiV1CoachProfilePatchError, UpdateCoachProfileApiV1CoachProfilePatchResponse, UpdateMemberProfileApiV1MemberProfilePatchData, UpdateMemberProfileApiV1MemberProfilePatchError, UpdateMemberProfileApiV1MemberProfilePatchResponse, UploadSessionApiV1MemberSessionsPostData, UploadSessionApiV1MemberSessionsPostError, UploadSessionApiV1MemberSessionsPostResponse, VerifyConfirmApiV1AuthEmailVerificationConfirmPostData, VerifyConfirmApiV1AuthEmailVerificationConfirmPostError, VerifyConfirmApiV1AuthEmailVerificationConfirmPostResponse, VideoApiV1CoachSessionsSessionIdVideoGetData, VideoApiV1CoachSessionsSessionIdVideoGetError, VideoApiV1CoachSessionsSessionIdVideoGetResponse, VideoApiV1MemberSessionsSessionIdVideoGetData, VideoApiV1MemberSessionsSessionIdVideoGetError, VideoApiV1MemberSessionsSessionIdVideoGetResponse } from '../types.gen';
+import { acceptApiV1MemberCoachInvitationsAcceptPost, acknowledgeSessionApiV1MemberSessionsSessionIdAcknowledgePost, authSessionApiV1AuthSessionGet, coachPasswordApiV1CoachPasswordPatch, coachProfileApiV1CoachProfileGet, completeApiV1MemberUploadsUploadIdCompletePost, createApiV1CoachInvitationsPost, dashboardApiV1MemberDashboardGet, detailApiV1MemberHistorySessionIdGet, draftApiV1CoachSessionsSessionIdFeedbackDraftPut, emailLinkApiV1AuthEmailLinkRequestPost, emailVerifyApiV1AuthEmailVerificationRequestPost, evaluationApiV1MemberSessionsSessionIdEvaluationGet, healthHealthGet, historyApiV1MemberHistoryGet, initiateApiV1MemberUploadsPost, linkConfirmApiV1AuthEmailLinkConfirmPost, listingApiV1CoachInvitationsGet, liveHealthLiveGet, logoutApiV1AuthLogoutPost, memberDetailApiV1CoachRosterMemberIdGet, memberPasswordApiV1MemberPasswordPatch, memberProfileApiV1MemberProfileGet, memberSessionsApiV1CoachRosterMemberIdSessionsGet, modulesApiV1MemberTrainingModulesGet, type Options, overviewApiV1CoachOverviewGet, poseApiV1CoachSessionsSessionIdPoseGet, poseApiV1MemberSessionsSessionIdPoseGet, prepApiV1MemberTrainingPrepSlugGet, previewApiV1MemberCoachInvitationsPreviewPost, publishApiV1CoachSessionsSessionIdReviewsPost, readyHealthReadyGet, recordConfigApiV1MemberRecordConfigSlugGet, refreshApiV1AuthRefreshSessionPost, removeSessionApiV1MemberSessionsSessionIdDelete, resetConfirmApiV1AuthPasswordResetConfirmPost, resetRequestApiV1AuthPasswordResetRequestPost, retryApiV1MemberSessionsSessionIdFollowUpsPost, revokeApiV1CoachInvitationsInvitationIdRevokePost, rosterApiV1CoachRosterGet, sessionDetailApiV1CoachSessionsSessionIdGet, sessionStatusApiV1MemberSessionsSessionIdGet, signInApiV1AuthSignInPost, signUpApiV1AuthSignUpPost, taskApiV1MemberFollowUpTasksTaskIdPatch, updateCoachProfileApiV1CoachProfilePatch, updateMemberProfileApiV1MemberProfilePatch, uploadSessionApiV1MemberSessionsPost, verifyConfirmApiV1AuthEmailVerificationConfirmPost, videoApiV1CoachSessionsSessionIdVideoGet, videoApiV1MemberSessionsSessionIdVideoGet } from '../sdk.gen';
+import type { AcceptApiV1MemberCoachInvitationsAcceptPostData, AcceptApiV1MemberCoachInvitationsAcceptPostError, AcceptApiV1MemberCoachInvitationsAcceptPostResponse, AcknowledgeSessionApiV1MemberSessionsSessionIdAcknowledgePostData, AcknowledgeSessionApiV1MemberSessionsSessionIdAcknowledgePostError, AcknowledgeSessionApiV1MemberSessionsSessionIdAcknowledgePostResponse, AuthSessionApiV1AuthSessionGetData, AuthSessionApiV1AuthSessionGetResponse, CoachPasswordApiV1CoachPasswordPatchData, CoachPasswordApiV1CoachPasswordPatchError, CoachPasswordApiV1CoachPasswordPatchResponse, CoachProfileApiV1CoachProfileGetData, CoachProfileApiV1CoachProfileGetError, CoachProfileApiV1CoachProfileGetResponse, CompleteApiV1MemberUploadsUploadIdCompletePostData, CompleteApiV1MemberUploadsUploadIdCompletePostError, CompleteApiV1MemberUploadsUploadIdCompletePostResponse, CreateApiV1CoachInvitationsPostData, CreateApiV1CoachInvitationsPostError, CreateApiV1CoachInvitationsPostResponse, DashboardApiV1MemberDashboardGetData, DashboardApiV1MemberDashboardGetError, DashboardApiV1MemberDashboardGetResponse, DetailApiV1MemberHistorySessionIdGetData, DetailApiV1MemberHistorySessionIdGetError, DetailApiV1MemberHistorySessionIdGetResponse, DraftApiV1CoachSessionsSessionIdFeedbackDraftPutData, DraftApiV1CoachSessionsSessionIdFeedbackDraftPutError, DraftApiV1CoachSessionsSessionIdFeedbackDraftPutResponse, EmailLinkApiV1AuthEmailLinkRequestPostData, EmailLinkApiV1AuthEmailLinkRequestPostError, EmailLinkApiV1AuthEmailLinkRequestPostResponse, EmailVerifyApiV1AuthEmailVerificationRequestPostData, EmailVerifyApiV1AuthEmailVerificationRequestPostError, EmailVerifyApiV1AuthEmailVerificationRequestPostResponse, EvaluationApiV1MemberSessionsSessionIdEvaluationGetData, EvaluationApiV1MemberSessionsSessionIdEvaluationGetError, EvaluationApiV1MemberSessionsSessionIdEvaluationGetResponse, HealthHealthGetData, HistoryApiV1MemberHistoryGetData, HistoryApiV1MemberHistoryGetError, HistoryApiV1MemberHistoryGetResponse, InitiateApiV1MemberUploadsPostData, InitiateApiV1MemberUploadsPostError, InitiateApiV1MemberUploadsPostResponse, LinkConfirmApiV1AuthEmailLinkConfirmPostData, LinkConfirmApiV1AuthEmailLinkConfirmPostError, LinkConfirmApiV1AuthEmailLinkConfirmPostResponse, ListingApiV1CoachInvitationsGetData, ListingApiV1CoachInvitationsGetError, ListingApiV1CoachInvitationsGetResponse, LiveHealthLiveGetData, LogoutApiV1AuthLogoutPostData, LogoutApiV1AuthLogoutPostResponse, MemberDetailApiV1CoachRosterMemberIdGetData, MemberDetailApiV1CoachRosterMemberIdGetError, MemberDetailApiV1CoachRosterMemberIdGetResponse, MemberPasswordApiV1MemberPasswordPatchData, MemberPasswordApiV1MemberPasswordPatchError, MemberPasswordApiV1MemberPasswordPatchResponse, MemberProfileApiV1MemberProfileGetData, MemberProfileApiV1MemberProfileGetError, MemberProfileApiV1MemberProfileGetResponse, MemberSessionsApiV1CoachRosterMemberIdSessionsGetData, MemberSessionsApiV1CoachRosterMemberIdSessionsGetError, MemberSessionsApiV1CoachRosterMemberIdSessionsGetResponse, ModulesApiV1MemberTrainingModulesGetData, ModulesApiV1MemberTrainingModulesGetError, ModulesApiV1MemberTrainingModulesGetResponse, OverviewApiV1CoachOverviewGetData, OverviewApiV1CoachOverviewGetError, OverviewApiV1CoachOverviewGetResponse, PoseApiV1CoachSessionsSessionIdPoseGetData, PoseApiV1CoachSessionsSessionIdPoseGetError, PoseApiV1CoachSessionsSessionIdPoseGetResponse, PoseApiV1MemberSessionsSessionIdPoseGetData, PoseApiV1MemberSessionsSessionIdPoseGetError, PoseApiV1MemberSessionsSessionIdPoseGetResponse, PrepApiV1MemberTrainingPrepSlugGetData, PrepApiV1MemberTrainingPrepSlugGetError, PrepApiV1MemberTrainingPrepSlugGetResponse, PreviewApiV1MemberCoachInvitationsPreviewPostData, PreviewApiV1MemberCoachInvitationsPreviewPostError, PreviewApiV1MemberCoachInvitationsPreviewPostResponse, PublishApiV1CoachSessionsSessionIdReviewsPostData, PublishApiV1CoachSessionsSessionIdReviewsPostError, PublishApiV1CoachSessionsSessionIdReviewsPostResponse, ReadyHealthReadyGetData, RecordConfigApiV1MemberRecordConfigSlugGetData, RecordConfigApiV1MemberRecordConfigSlugGetError, RecordConfigApiV1MemberRecordConfigSlugGetResponse, RefreshApiV1AuthRefreshSessionPostData, RefreshApiV1AuthRefreshSessionPostResponse, RemoveSessionApiV1MemberSessionsSessionIdDeleteData, RemoveSessionApiV1MemberSessionsSessionIdDeleteError, RemoveSessionApiV1MemberSessionsSessionIdDeleteResponse, ResetConfirmApiV1AuthPasswordResetConfirmPostData, ResetConfirmApiV1AuthPasswordResetConfirmPostError, ResetConfirmApiV1AuthPasswordResetConfirmPostResponse, ResetRequestApiV1AuthPasswordResetRequestPostData, ResetRequestApiV1AuthPasswordResetRequestPostError, ResetRequestApiV1AuthPasswordResetRequestPostResponse, RetryApiV1MemberSessionsSessionIdFollowUpsPostData, RetryApiV1MemberSessionsSessionIdFollowUpsPostError, RetryApiV1MemberSessionsSessionIdFollowUpsPostResponse, RevokeApiV1CoachInvitationsInvitationIdRevokePostData, RevokeApiV1CoachInvitationsInvitationIdRevokePostError, RevokeApiV1CoachInvitationsInvitationIdRevokePostResponse, RosterApiV1CoachRosterGetData, RosterApiV1CoachRosterGetError, RosterApiV1CoachRosterGetResponse, SessionDetailApiV1CoachSessionsSessionIdGetData, SessionDetailApiV1CoachSessionsSessionIdGetError, SessionDetailApiV1CoachSessionsSessionIdGetResponse, SessionStatusApiV1MemberSessionsSessionIdGetData, SessionStatusApiV1MemberSessionsSessionIdGetError, SessionStatusApiV1MemberSessionsSessionIdGetResponse, SignInApiV1AuthSignInPostData, SignInApiV1AuthSignInPostError, SignInApiV1AuthSignInPostResponse, SignUpApiV1AuthSignUpPostData, SignUpApiV1AuthSignUpPostError, SignUpApiV1AuthSignUpPostResponse, TaskApiV1MemberFollowUpTasksTaskIdPatchData, TaskApiV1MemberFollowUpTasksTaskIdPatchError, TaskApiV1MemberFollowUpTasksTaskIdPatchResponse, UpdateCoachProfileApiV1CoachProfilePatchData, UpdateCoachProfileApiV1CoachProfilePatchError, UpdateCoachProfileApiV1CoachProfilePatchResponse, UpdateMemberProfileApiV1MemberProfilePatchData, UpdateMemberProfileApiV1MemberProfilePatchError, UpdateMemberProfileApiV1MemberProfilePatchResponse, UploadSessionApiV1MemberSessionsPostData, UploadSessionApiV1MemberSessionsPostError, UploadSessionApiV1MemberSessionsPostResponse, VerifyConfirmApiV1AuthEmailVerificationConfirmPostData, VerifyConfirmApiV1AuthEmailVerificationConfirmPostError, VerifyConfirmApiV1AuthEmailVerificationConfirmPostResponse, VideoApiV1CoachSessionsSessionIdVideoGetData, VideoApiV1CoachSessionsSessionIdVideoGetError, VideoApiV1CoachSessionsSessionIdVideoGetResponse, VideoApiV1MemberSessionsSessionIdVideoGetData, VideoApiV1MemberSessionsSessionIdVideoGetError, VideoApiV1MemberSessionsSessionIdVideoGetResponse } from '../types.gen';
 
 /**
  * Link Confirm
@@ -227,6 +227,117 @@ export const signUpApiV1AuthSignUpPostMutation = (options?: Partial<Options<Sign
     return mutationOptions;
 };
 
+export const listingApiV1CoachInvitationsGetQueryKey = (options?: Options<ListingApiV1CoachInvitationsGetData>) => createQueryKey('listingApiV1CoachInvitationsGet', options);
+
+/**
+ * Listing
+ */
+export const listingApiV1CoachInvitationsGetOptions = (options?: Options<ListingApiV1CoachInvitationsGetData>) => queryOptions<ListingApiV1CoachInvitationsGetResponse, ListingApiV1CoachInvitationsGetError, ListingApiV1CoachInvitationsGetResponse, ReturnType<typeof listingApiV1CoachInvitationsGetQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listingApiV1CoachInvitationsGet({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listingApiV1CoachInvitationsGetQueryKey(options)
+});
+
+const createInfiniteParams = <K extends Pick<QueryKey<Options>[0], 'body' | 'headers' | 'path' | 'query'>>(queryKey: QueryKey<Options>, page: K) => {
+    const params = { ...queryKey[0] };
+    if (page.body) {
+        params.body = {
+            ...queryKey[0].body as any,
+            ...page.body as any
+        };
+    }
+    if (page.headers) {
+        params.headers = {
+            ...queryKey[0].headers,
+            ...page.headers
+        };
+    }
+    if (page.path) {
+        params.path = {
+            ...queryKey[0].path as any,
+            ...page.path as any
+        };
+    }
+    if (page.query) {
+        params.query = {
+            ...queryKey[0].query as any,
+            ...page.query as any
+        };
+    }
+    return params as unknown as typeof page;
+};
+
+export const listingApiV1CoachInvitationsGetInfiniteQueryKey = (options?: Options<ListingApiV1CoachInvitationsGetData>): QueryKey<Options<ListingApiV1CoachInvitationsGetData>> => createQueryKey('listingApiV1CoachInvitationsGet', options, true);
+
+/**
+ * Listing
+ */
+export const listingApiV1CoachInvitationsGetInfiniteOptions = (options?: Options<ListingApiV1CoachInvitationsGetData>) => {
+    const opts = infiniteQueryOptions<ListingApiV1CoachInvitationsGetResponse, ListingApiV1CoachInvitationsGetError, InfiniteData<ListingApiV1CoachInvitationsGetResponse>, QueryKey<Options<ListingApiV1CoachInvitationsGetData>>, string | null | Pick<QueryKey<Options<ListingApiV1CoachInvitationsGetData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListingApiV1CoachInvitationsGetData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    cursor: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listingApiV1CoachInvitationsGet({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listingApiV1CoachInvitationsGetInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Create
+ */
+export const createApiV1CoachInvitationsPostMutation = (options?: Partial<Options<CreateApiV1CoachInvitationsPostData>>): UseMutationOptions<CreateApiV1CoachInvitationsPostResponse, CreateApiV1CoachInvitationsPostError, Options<CreateApiV1CoachInvitationsPostData>> => {
+    const mutationOptions: UseMutationOptions<CreateApiV1CoachInvitationsPostResponse, CreateApiV1CoachInvitationsPostError, Options<CreateApiV1CoachInvitationsPostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createApiV1CoachInvitationsPost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Revoke
+ */
+export const revokeApiV1CoachInvitationsInvitationIdRevokePostMutation = (options?: Partial<Options<RevokeApiV1CoachInvitationsInvitationIdRevokePostData>>): UseMutationOptions<RevokeApiV1CoachInvitationsInvitationIdRevokePostResponse, RevokeApiV1CoachInvitationsInvitationIdRevokePostError, Options<RevokeApiV1CoachInvitationsInvitationIdRevokePostData>> => {
+    const mutationOptions: UseMutationOptions<RevokeApiV1CoachInvitationsInvitationIdRevokePostResponse, RevokeApiV1CoachInvitationsInvitationIdRevokePostError, Options<RevokeApiV1CoachInvitationsInvitationIdRevokePostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await revokeApiV1CoachInvitationsInvitationIdRevokePost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
 export const overviewApiV1CoachOverviewGetQueryKey = (options?: Options<OverviewApiV1CoachOverviewGetData>) => createQueryKey('overviewApiV1CoachOverviewGet', options);
 
 /**
@@ -314,35 +425,6 @@ export const rosterApiV1CoachRosterGetOptions = (options?: Options<RosterApiV1Co
     },
     queryKey: rosterApiV1CoachRosterGetQueryKey(options)
 });
-
-const createInfiniteParams = <K extends Pick<QueryKey<Options>[0], 'body' | 'headers' | 'path' | 'query'>>(queryKey: QueryKey<Options>, page: K) => {
-    const params = { ...queryKey[0] };
-    if (page.body) {
-        params.body = {
-            ...queryKey[0].body as any,
-            ...page.body as any
-        };
-    }
-    if (page.headers) {
-        params.headers = {
-            ...queryKey[0].headers,
-            ...page.headers
-        };
-    }
-    if (page.path) {
-        params.path = {
-            ...queryKey[0].path as any,
-            ...page.path as any
-        };
-    }
-    if (page.query) {
-        params.query = {
-            ...queryKey[0].query as any,
-            ...page.query as any
-        };
-    }
-    return params as unknown as typeof page;
-};
 
 export const rosterApiV1CoachRosterGetInfiniteQueryKey = (options?: Options<RosterApiV1CoachRosterGetData>): QueryKey<Options<RosterApiV1CoachRosterGetData>> => createQueryKey('rosterApiV1CoachRosterGet', options, true);
 
@@ -527,6 +609,40 @@ export const videoApiV1CoachSessionsSessionIdVideoGetOptions = (options: Options
     },
     queryKey: videoApiV1CoachSessionsSessionIdVideoGetQueryKey(options)
 });
+
+/**
+ * Accept
+ */
+export const acceptApiV1MemberCoachInvitationsAcceptPostMutation = (options?: Partial<Options<AcceptApiV1MemberCoachInvitationsAcceptPostData>>): UseMutationOptions<AcceptApiV1MemberCoachInvitationsAcceptPostResponse, AcceptApiV1MemberCoachInvitationsAcceptPostError, Options<AcceptApiV1MemberCoachInvitationsAcceptPostData>> => {
+    const mutationOptions: UseMutationOptions<AcceptApiV1MemberCoachInvitationsAcceptPostResponse, AcceptApiV1MemberCoachInvitationsAcceptPostError, Options<AcceptApiV1MemberCoachInvitationsAcceptPostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await acceptApiV1MemberCoachInvitationsAcceptPost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Preview
+ */
+export const previewApiV1MemberCoachInvitationsPreviewPostMutation = (options?: Partial<Options<PreviewApiV1MemberCoachInvitationsPreviewPostData>>): UseMutationOptions<PreviewApiV1MemberCoachInvitationsPreviewPostResponse, PreviewApiV1MemberCoachInvitationsPreviewPostError, Options<PreviewApiV1MemberCoachInvitationsPreviewPostData>> => {
+    const mutationOptions: UseMutationOptions<PreviewApiV1MemberCoachInvitationsPreviewPostResponse, PreviewApiV1MemberCoachInvitationsPreviewPostError, Options<PreviewApiV1MemberCoachInvitationsPreviewPostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await previewApiV1MemberCoachInvitationsPreviewPost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
 
 export const dashboardApiV1MemberDashboardGetQueryKey = (options?: Options<DashboardApiV1MemberDashboardGetData>) => createQueryKey('dashboardApiV1MemberDashboardGet', options);
 
