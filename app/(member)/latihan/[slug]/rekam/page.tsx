@@ -1,5 +1,7 @@
 import { RekamPage } from "@/features/member/pages/rekam-page";
 
+export const maxDuration = 300;
+
 export default function Page({
   params,
   searchParams,
