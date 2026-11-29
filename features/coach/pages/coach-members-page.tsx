@@ -6,6 +6,9 @@ import { MemberStatGrid } from "@/features/coach/components/member-stat-grid";
 import { MemberSearch } from "@/features/coach/components/member-search";
 import { MemberCardList } from "@/features/coach/components/member-card-list";
 import { coachMemberListQuerySchema } from "@/features/coach/schemas";
+import { CoachInvitationsCard } from "@/features/coach-invitations/components/coach-invitations-card";
+import { getInvitations } from "@/features/coach-invitations/data/get-invitations";
+import { createInvitation, revokeInvitation } from "@/features/coach-invitations/actions/invitations";
 
 export function CoachMembersPage({
   searchParams,
@@ -21,10 +24,20 @@ export function CoachMembersPage({
         <StatSection searchParams={searchParams} />
       </Suspense>
       <Suspense fallback={<Skeleton className="h-80 w-full rounded-3xl" />}>
+        <InvitationsSection searchParams={searchParams} />
+      </Suspense>
+      <Suspense fallback={<Skeleton className="h-80 w-full rounded-3xl" />}>
         <ListSection searchParams={searchParams} />
       </Suspense>
     </div>
   );
+}
+
+async function InvitationsSection({ searchParams }: { searchParams?: Promise<{ [key: string]: string | string[] | undefined }> }) {
+  const raw = searchParams ? await searchParams : {};
+  const cursor = typeof raw.invitationCursor === "string" && raw.invitationCursor.length <= 1024 ? raw.invitationCursor : undefined;
+  const invitations = await getInvitations(cursor);
+  return <CoachInvitationsCard key={cursor ?? "first"} invitations={invitations} cursor={cursor} createAction={createInvitation} revokeAction={revokeInvitation} />;
 }
 
 async function resolveQuery(
