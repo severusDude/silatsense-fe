@@ -58,7 +58,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         {/* Light-only: dark derivation is future work (PSR-22). */}
         {children}
         {process.env.NODE_ENV === 'development' && (
-          <ReactQueryDevtools initialIsOpen={false} />
+          <React.Suspense fallback={null}>
+            <ReactQueryDevtools initialIsOpen={false} />
+          </React.Suspense>
         )}
       </ThemeProvider>
     </QueryClientProvider>

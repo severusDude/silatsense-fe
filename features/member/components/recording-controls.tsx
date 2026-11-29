@@ -137,7 +137,7 @@ export function RecordingControls({
       {phase === "uploading" ? (
         <div className="flex flex-col gap-1.5" role="status">
           <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-            <span>Mengunggah rekaman…</span>
+            <span>{progress === 100 ? "Video terunggah · menunggu hasil…" : "Mengunggah rekaman…"}</span>
             <span className="tabular-nums">{progress}%</span>
           </div>
           <div

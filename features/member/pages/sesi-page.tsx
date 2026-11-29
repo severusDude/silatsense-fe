@@ -7,6 +7,7 @@ import { SessionActions } from "@/features/member/components/session-actions";
 import { SesiInfoCard } from "@/features/member/components/sesi-info-card";
 import { SesiPlayback } from "@/features/member/components/sesi-playback";
 import { SessionStatusPoller } from "@/features/member/components/session-status-poller";
+import { completeUpload } from "@/features/member/actions/direct-upload";
 
 export function SesiPage({
   params,
@@ -47,7 +48,7 @@ async function SesiContent({
 
   return (
     <>
-      <SessionStatusPoller active={processing} />
+      <SessionStatusPoller active={processing} sessionId={sessionId} completeAction={completeUpload} />
       <SesiPlayback session={session} />
       <SesiInfoCard session={session} />
       <SessionActions session={session} />
