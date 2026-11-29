@@ -1,4 +1,5 @@
 import "server-only";
+import { backendFetch, backendUrl } from "@/lib/backend-fetch";
 
 // Per-process only. Successful rotation is shared for 30s across parallel requests.
 type Rotation = { expires: number; result: Promise<Response> };
@@ -9,7 +10,7 @@ export async function coordinatedRefresh(refreshToken: string): Promise<Response
   for (const [key, entry] of rotations) if (entry.expires <= now) rotations.delete(key);
   let entry = rotations.get(refreshToken);
   if (!entry) {
-    const result = fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "https://silatsense-be.vercel.app"}/api/v1/auth/refresh-session`, {
+    const result = backendFetch(`${backendUrl()}/api/v1/auth/refresh-session`, {
       method: "POST", headers: { Cookie: `refresh_token=${refreshToken}` },
       cache: "no-store", signal: AbortSignal.timeout(15_000),
     });

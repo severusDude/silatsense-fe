@@ -4,14 +4,45 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import type { UploadActions } from "@/features/member/direct-upload";
 
 const POLL_INTERVAL_MS = 5_000;
 const MAX_POLLS = 60;
 
-export function SessionStatusPoller({ active }: { active: boolean }) {
+export function SessionStatusPoller({ active, sessionId, completeAction }: {
+  active: boolean;
+  sessionId: string;
+  completeAction: UploadActions["completeAction"];
+}) {
   const router = useRouter();
   const [timedOut, setTimedOut] = useState(false);
   const pollsRef = useRef(0);
+  const retryingRef = useRef(false);
+  const [retrying, setRetrying] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function retryCompletion() {
+    if (retryingRef.current) return;
+    let uploadId: string | null = null;
+    try { uploadId = sessionStorage.getItem(`silatsense:upload:${sessionId}`); } catch {}
+    if (!uploadId) {
+      setError("Konfirmasi video ini hanya dapat dilanjutkan dari browser tempat video diunggah.");
+      return;
+    }
+    retryingRef.current = true;
+    setRetrying(true);
+    setError(null);
+    try {
+      const result = await completeAction(uploadId);
+      if (!result.ok) setError(result.error.message);
+      router.refresh();
+    } catch {
+      setError("Respons belum diterima. Tunggu sebentar, lalu coba lanjutkan lagi.");
+    } finally {
+      retryingRef.current = false;
+      setRetrying(false);
+    }
+  }
 
   useEffect(() => {
     if (!active) return;
@@ -34,6 +65,7 @@ export function SessionStatusPoller({ active }: { active: boolean }) {
   if (!active) return null;
 
   return (
+    <div className="flex flex-col gap-2">
     <div
       role="status"
       className="flex items-center justify-between gap-2 rounded-xl bg-secondary/50 p-2.5"
@@ -55,6 +87,13 @@ export function SessionStatusPoller({ active }: { active: boolean }) {
       >
         <RefreshCw data-icon="inline-start" /> Muat ulang
       </Button>
+    </div>
+    {timedOut && (
+      <Button type="button" variant="outline" disabled={retrying} onClick={() => { void retryCompletion(); }}>
+        {retrying ? "Menunggu hasil…" : "Lanjutkan analisis"}
+      </Button>
+    )}
+    {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
     </div>
   );
 }

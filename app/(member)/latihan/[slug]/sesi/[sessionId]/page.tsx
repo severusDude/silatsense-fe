@@ -1,5 +1,7 @@
 import { SesiPage } from "@/features/member/pages/sesi-page";
 
+export const maxDuration = 300;
+
 export default function Page({
   params,
 }: {

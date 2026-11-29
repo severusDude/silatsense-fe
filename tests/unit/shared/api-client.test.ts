@@ -8,6 +8,7 @@ import {
   RETRYABLE_STATUS_CODES,
 } from "@/lib/api-client";
 import { createClientConfig } from "@/src/hey-api";
+import { backendFetch } from "@/lib/backend-fetch";
 
 describe("normalizeApiError", () => {
   it("normalizes FastAPI 422 validation array into fieldErrors and first message", () => {
@@ -237,13 +238,13 @@ describe("createClientConfig", () => {
       baseUrl: "https://custom-url.test",
     });
 
-    expect(config.fetch).toBe(fetchWithTransientRetry);
+    expect(config.fetch).toBe(backendFetch);
     expect(config.baseUrl).toBe("https://custom-url.test");
   });
 
   it("preserves fallback baseUrl when no override is provided", () => {
     const config = createClientConfig();
     expect(config.baseUrl).toBe("https://silatsense-be.vercel.app");
-    expect(config.fetch).toBe(fetchWithTransientRetry);
+    expect(config.fetch).toBe(backendFetch);
   });
 });

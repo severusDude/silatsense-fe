@@ -26,10 +26,10 @@ export async function completeUpload(uploadId: string): Promise<ActionResult<Acc
   if (!z.string().min(1).max(128).safeParse(uploadId).success) return { ok: false, error: { message: "Identitas unggahan tidak valid." } };
   try {
     // Backend complete is idempotent by uploadId; never allocate another ticket here.
-    const result = await authenticatedRequest((token) => client.post({ url: "/api/v1/member/uploads/{upload_id}/complete", path: { upload_id: uploadId }, headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20_000), cache: "no-store" }));
+    const result = await authenticatedRequest((token) => client.post({ url: "/api/v1/member/uploads/{upload_id}/complete", path: { upload_id: uploadId }, headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(180_000), cache: "no-store" }));
     if (!result.response?.ok) return { ok: false, error: normalizeApiError(result.error, result.response) };
     const data = zAcceptedSession.parse(result.data);
     revalidatePath("/riwayat"); revalidatePath("/dashboard");
     return { ok: true, data };
-  } catch { return { ok: false, error: { message: "Konfirmasi unggahan gagal. Coba konfirmasi lagi tanpa merekam ulang." } }; }
+  } catch { return { ok: false, error: { message: "Respons analisis belum diterima. Klik Coba Lagi untuk melanjutkan konfirmasi video yang sama." } }; }
 }

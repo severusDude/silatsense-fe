@@ -416,9 +416,13 @@ export function useMediaRecorder({
         const accepted = await directUpload(state, state.metadata, idempotencyKey, result.blob,
           { initAction, completeAction },
           (ticket, blob) => putVideo(ticket, blob, (value) => { if (mountedRef.current) setProgress(value); }, controller.signal, (xhr) => { xhrRef.current = xhr; }), controller.signal, (stage) => {
-            if (mountedRef.current && !controller.signal.aborted) setUploadStage(stage === "ticket" ? "Meminta tiket unggahan" : stage === "put" ? "Mengunggah langsung ke penyimpanan" : "Mengonfirmasi unggahan");
+            if (mountedRef.current && !controller.signal.aborted) {
+              setUploadStage(stage === "ticket" ? "Meminta tiket unggahan" : stage === "put" ? "Mengunggah langsung ke penyimpanan" : "Video terunggah. Menunggu analisis, dapat memerlukan beberapa menit…");
+              if (stage === "complete") setProgress(100);
+            }
           });
         if (mountedRef.current && !controller.signal.aborted) {
+          try { sessionStorage.setItem(`silatsense:upload:${accepted.sessionId}`, state.ticket!.uploadId); } catch {}
           if (targetRef.current) { try { sessionStorage.setItem(`silatsense:target:${accepted.sessionId}`, targetRef.current); } catch {} }
           setProgress(100); router.push(`/latihan/${slug}/sesi/${accepted.sessionId}`); }
       } catch (error) {
