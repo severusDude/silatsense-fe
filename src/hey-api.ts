@@ -1,8 +1,8 @@
 import type { CreateClientConfig } from "@/api/client.gen";
-import { fetchWithTransientRetry } from "@/lib/api-client";
+import { backendFetch, backendUrl } from "@/lib/backend-fetch";
 
 export const createClientConfig: CreateClientConfig = (config) => ({
   ...config,
-  baseUrl: process.env.NEXT_PUBLIC_API_URL ?? config?.baseUrl ?? "https://silatsense-be.vercel.app",
-  fetch: fetchWithTransientRetry,
+  baseUrl: backendUrl(config?.baseUrl),
+  fetch: backendFetch,
 });
