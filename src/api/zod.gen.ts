@@ -163,6 +163,67 @@ export const zGuideItem = z.object({
 });
 
 /**
+ * InvitationCode
+ */
+export const zInvitationCode = z.object({
+    code: z.string().min(1).max(64)
+});
+
+/**
+ * InvitationCreate
+ */
+export const zInvitationCreate = z.object({
+    expiresInDays: z.int().gte(1).lte(30).optional().default(7)
+});
+
+/**
+ * InvitationJoined
+ */
+export const zInvitationJoined = z.object({
+    assignmentEventId: z.string(),
+    coach: zCoachIdentity,
+    invitationId: z.string(),
+    joinedAt: z.iso.datetime()
+});
+
+/**
+ * InvitationOut
+ */
+export const zInvitationOut = z.object({
+    code: z.string().nullable(),
+    createdAt: z.iso.datetime(),
+    expiresAt: z.iso.datetime(),
+    id: z.string(),
+    revokedAt: z.iso.datetime().nullable(),
+    status: z.enum([
+        'active',
+        'expired',
+        'revoked',
+        'invalidated'
+    ])
+});
+
+/**
+ * InvitationPage
+ */
+export const zInvitationPage = z.object({
+    items: z.array(zInvitationOut),
+    nextCursor: z.string().nullable()
+});
+
+/**
+ * InvitationPreview
+ */
+export const zInvitationPreview = z.object({
+    canJoin: z.boolean(),
+    coach: zCoachIdentity,
+    expiresAt: z.iso.datetime(),
+    invitationId: z.string(),
+    reason: z.literal('coach_already_assigned').nullable(),
+    transferRequired: z.boolean()
+});
+
+/**
  * IssueCount
  */
 export const zIssueCount = z.object({
@@ -1011,6 +1072,36 @@ export const zSignUpApiV1AuthSignUpPostBody = zSignUp;
  */
 export const zSignUpApiV1AuthSignUpPostResponse = zAuthTokens;
 
+export const zListingApiV1CoachInvitationsGetQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    cursor: z.string().max(4096).nullish()
+});
+
+/**
+ * Successful Response
+ */
+export const zListingApiV1CoachInvitationsGetResponse = zInvitationPage;
+
+export const zCreateApiV1CoachInvitationsPostBody = zInvitationCreate;
+
+export const zCreateApiV1CoachInvitationsPostHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(128)
+});
+
+/**
+ * Successful Response
+ */
+export const zCreateApiV1CoachInvitationsPostResponse = zInvitationOut;
+
+export const zRevokeApiV1CoachInvitationsInvitationIdRevokePostPath = z.object({
+    invitation_id: z.string()
+});
+
+/**
+ * Successful Response
+ */
+export const zRevokeApiV1CoachInvitationsInvitationIdRevokePostResponse = zInvitationOut;
+
 /**
  * Successful Response
  */
@@ -1144,6 +1235,24 @@ export const zVideoApiV1CoachSessionsSessionIdVideoGetPath = z.object({
  * Successful Response
  */
 export const zVideoApiV1CoachSessionsSessionIdVideoGetResponse = z.string();
+
+export const zAcceptApiV1MemberCoachInvitationsAcceptPostBody = zInvitationCode;
+
+export const zAcceptApiV1MemberCoachInvitationsAcceptPostHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(128)
+});
+
+/**
+ * Successful Response
+ */
+export const zAcceptApiV1MemberCoachInvitationsAcceptPostResponse = zInvitationJoined;
+
+export const zPreviewApiV1MemberCoachInvitationsPreviewPostBody = zInvitationCode;
+
+/**
+ * Successful Response
+ */
+export const zPreviewApiV1MemberCoachInvitationsPreviewPostResponse = zInvitationPreview;
 
 /**
  * Successful Response

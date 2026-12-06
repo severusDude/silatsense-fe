@@ -733,6 +733,116 @@ export type HistoryPage = {
 };
 
 /**
+ * InvitationCode
+ */
+export type InvitationCode = {
+    /**
+     * Code
+     */
+    code: string;
+};
+
+/**
+ * InvitationCreate
+ */
+export type InvitationCreate = {
+    /**
+     * Expiresindays
+     */
+    expiresInDays?: number;
+};
+
+/**
+ * InvitationJoined
+ */
+export type InvitationJoined = {
+    /**
+     * Assignmenteventid
+     */
+    assignmentEventId: string;
+    coach: CoachIdentity;
+    /**
+     * Invitationid
+     */
+    invitationId: string;
+    /**
+     * Joinedat
+     */
+    joinedAt: string;
+};
+
+/**
+ * InvitationOut
+ */
+export type InvitationOut = {
+    /**
+     * Code
+     */
+    code: string | null;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+    /**
+     * Expiresat
+     */
+    expiresAt: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Revokedat
+     */
+    revokedAt: string | null;
+    /**
+     * Status
+     */
+    status: 'active' | 'expired' | 'revoked' | 'invalidated';
+};
+
+/**
+ * InvitationPage
+ */
+export type InvitationPage = {
+    /**
+     * Items
+     */
+    items: Array<InvitationOut>;
+    /**
+     * Nextcursor
+     */
+    nextCursor: string | null;
+};
+
+/**
+ * InvitationPreview
+ */
+export type InvitationPreview = {
+    /**
+     * Canjoin
+     */
+    canJoin: boolean;
+    coach: CoachIdentity;
+    /**
+     * Expiresat
+     */
+    expiresAt: string;
+    /**
+     * Invitationid
+     */
+    invitationId: string;
+    /**
+     * Reason
+     */
+    reason: 'coach_already_assigned' | null;
+    /**
+     * Transferrequired
+     */
+    transferRequired: boolean;
+};
+
+/**
  * IssueCount
  */
 export type IssueCount = {
@@ -2050,6 +2160,173 @@ export type SignUpApiV1AuthSignUpPostResponses = {
 
 export type SignUpApiV1AuthSignUpPostResponse = SignUpApiV1AuthSignUpPostResponses[keyof SignUpApiV1AuthSignUpPostResponses];
 
+export type ListingApiV1CoachInvitationsGetData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+    };
+    url: '/api/v1/coach/invitations';
+};
+
+export type ListingApiV1CoachInvitationsGetErrors = {
+    /**
+     * Unauthorized
+     */
+    401: DomainErrorOut;
+    /**
+     * Forbidden
+     */
+    403: DomainErrorOut;
+    /**
+     * Not Found
+     */
+    404: DomainErrorOut;
+    /**
+     * Conflict
+     */
+    409: DomainErrorOut;
+    /**
+     * Unprocessable Entity
+     */
+    422: DomainErrorOut;
+    /**
+     * Too Many Requests
+     */
+    429: DomainErrorOut;
+    /**
+     * Internal Server Error
+     */
+    500: DomainErrorOut;
+};
+
+export type ListingApiV1CoachInvitationsGetError = ListingApiV1CoachInvitationsGetErrors[keyof ListingApiV1CoachInvitationsGetErrors];
+
+export type ListingApiV1CoachInvitationsGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: InvitationPage;
+};
+
+export type ListingApiV1CoachInvitationsGetResponse = ListingApiV1CoachInvitationsGetResponses[keyof ListingApiV1CoachInvitationsGetResponses];
+
+export type CreateApiV1CoachInvitationsPostData = {
+    body: InvitationCreate;
+    headers: {
+        /**
+         * Idempotency-Key
+         */
+        'Idempotency-Key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/v1/coach/invitations';
+};
+
+export type CreateApiV1CoachInvitationsPostErrors = {
+    /**
+     * Unauthorized
+     */
+    401: DomainErrorOut;
+    /**
+     * Forbidden
+     */
+    403: DomainErrorOut;
+    /**
+     * Not Found
+     */
+    404: DomainErrorOut;
+    /**
+     * Conflict
+     */
+    409: DomainErrorOut;
+    /**
+     * Unprocessable Entity
+     */
+    422: DomainErrorOut;
+    /**
+     * Too Many Requests
+     */
+    429: DomainErrorOut;
+    /**
+     * Internal Server Error
+     */
+    500: DomainErrorOut;
+};
+
+export type CreateApiV1CoachInvitationsPostError = CreateApiV1CoachInvitationsPostErrors[keyof CreateApiV1CoachInvitationsPostErrors];
+
+export type CreateApiV1CoachInvitationsPostResponses = {
+    /**
+     * Successful Response
+     */
+    201: InvitationOut;
+};
+
+export type CreateApiV1CoachInvitationsPostResponse = CreateApiV1CoachInvitationsPostResponses[keyof CreateApiV1CoachInvitationsPostResponses];
+
+export type RevokeApiV1CoachInvitationsInvitationIdRevokePostData = {
+    body?: never;
+    path: {
+        /**
+         * Invitation Id
+         */
+        invitation_id: string;
+    };
+    query?: never;
+    url: '/api/v1/coach/invitations/{invitation_id}/revoke';
+};
+
+export type RevokeApiV1CoachInvitationsInvitationIdRevokePostErrors = {
+    /**
+     * Unauthorized
+     */
+    401: DomainErrorOut;
+    /**
+     * Forbidden
+     */
+    403: DomainErrorOut;
+    /**
+     * Not Found
+     */
+    404: DomainErrorOut;
+    /**
+     * Conflict
+     */
+    409: DomainErrorOut;
+    /**
+     * Unprocessable Entity
+     */
+    422: DomainErrorOut;
+    /**
+     * Too Many Requests
+     */
+    429: DomainErrorOut;
+    /**
+     * Internal Server Error
+     */
+    500: DomainErrorOut;
+};
+
+export type RevokeApiV1CoachInvitationsInvitationIdRevokePostError = RevokeApiV1CoachInvitationsInvitationIdRevokePostErrors[keyof RevokeApiV1CoachInvitationsInvitationIdRevokePostErrors];
+
+export type RevokeApiV1CoachInvitationsInvitationIdRevokePostResponses = {
+    /**
+     * Successful Response
+     */
+    200: InvitationOut;
+};
+
+export type RevokeApiV1CoachInvitationsInvitationIdRevokePostResponse = RevokeApiV1CoachInvitationsInvitationIdRevokePostResponses[keyof RevokeApiV1CoachInvitationsInvitationIdRevokePostResponses];
+
 export type OverviewApiV1CoachOverviewGetData = {
     body?: never;
     path?: never;
@@ -2730,6 +3007,110 @@ export type VideoApiV1CoachSessionsSessionIdVideoGetResponses = {
 };
 
 export type VideoApiV1CoachSessionsSessionIdVideoGetResponse = VideoApiV1CoachSessionsSessionIdVideoGetResponses[keyof VideoApiV1CoachSessionsSessionIdVideoGetResponses];
+
+export type AcceptApiV1MemberCoachInvitationsAcceptPostData = {
+    body: InvitationCode;
+    headers: {
+        /**
+         * Idempotency-Key
+         */
+        'Idempotency-Key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/v1/member/coach-invitations/accept';
+};
+
+export type AcceptApiV1MemberCoachInvitationsAcceptPostErrors = {
+    /**
+     * Unauthorized
+     */
+    401: DomainErrorOut;
+    /**
+     * Forbidden
+     */
+    403: DomainErrorOut;
+    /**
+     * Not Found
+     */
+    404: DomainErrorOut;
+    /**
+     * Conflict
+     */
+    409: DomainErrorOut;
+    /**
+     * Unprocessable Entity
+     */
+    422: DomainErrorOut;
+    /**
+     * Too Many Requests
+     */
+    429: DomainErrorOut;
+    /**
+     * Internal Server Error
+     */
+    500: DomainErrorOut;
+};
+
+export type AcceptApiV1MemberCoachInvitationsAcceptPostError = AcceptApiV1MemberCoachInvitationsAcceptPostErrors[keyof AcceptApiV1MemberCoachInvitationsAcceptPostErrors];
+
+export type AcceptApiV1MemberCoachInvitationsAcceptPostResponses = {
+    /**
+     * Successful Response
+     */
+    200: InvitationJoined;
+};
+
+export type AcceptApiV1MemberCoachInvitationsAcceptPostResponse = AcceptApiV1MemberCoachInvitationsAcceptPostResponses[keyof AcceptApiV1MemberCoachInvitationsAcceptPostResponses];
+
+export type PreviewApiV1MemberCoachInvitationsPreviewPostData = {
+    body: InvitationCode;
+    path?: never;
+    query?: never;
+    url: '/api/v1/member/coach-invitations/preview';
+};
+
+export type PreviewApiV1MemberCoachInvitationsPreviewPostErrors = {
+    /**
+     * Unauthorized
+     */
+    401: DomainErrorOut;
+    /**
+     * Forbidden
+     */
+    403: DomainErrorOut;
+    /**
+     * Not Found
+     */
+    404: DomainErrorOut;
+    /**
+     * Conflict
+     */
+    409: DomainErrorOut;
+    /**
+     * Unprocessable Entity
+     */
+    422: DomainErrorOut;
+    /**
+     * Too Many Requests
+     */
+    429: DomainErrorOut;
+    /**
+     * Internal Server Error
+     */
+    500: DomainErrorOut;
+};
+
+export type PreviewApiV1MemberCoachInvitationsPreviewPostError = PreviewApiV1MemberCoachInvitationsPreviewPostErrors[keyof PreviewApiV1MemberCoachInvitationsPreviewPostErrors];
+
+export type PreviewApiV1MemberCoachInvitationsPreviewPostResponses = {
+    /**
+     * Successful Response
+     */
+    200: InvitationPreview;
+};
+
+export type PreviewApiV1MemberCoachInvitationsPreviewPostResponse = PreviewApiV1MemberCoachInvitationsPreviewPostResponses[keyof PreviewApiV1MemberCoachInvitationsPreviewPostResponses];
 
 export type DashboardApiV1MemberDashboardGetData = {
     body?: never;
