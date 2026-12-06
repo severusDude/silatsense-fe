@@ -6,6 +6,11 @@ import { proxy } from "@/proxy";
 beforeEach(() => vi.clearAllMocks());
 const request = (path: string) => new NextRequest(`http://localhost${path}`, { headers: { Cookie: "ss_at=expired; ss_rt=test-refresh; ss_exp=1" } });
 describe("proxy session recovery", () => {
+ it.each(["/sign-in", "/sign-up"])("keeps %s reachable with a recently issued but revoked access token", async (path) => {
+  const response = await proxy(new NextRequest(`http://localhost${path}`, { headers: { Cookie: `ss_at=revoked-after-password-reset; ss_rt=revoked-refresh; ss_exp=${Math.floor(Date.now() / 1000) + 900}` } }));
+  expect(response.headers.get("location")).toBeNull();
+  expect(refresh).not.toHaveBeenCalled();
+ });
  it("allows sign-in when refresh was revoked rather than redirecting back to dashboard", async () => {
   refresh.mockResolvedValue(new Response(null, { status: 401 }));
   const response = await proxy(request("/sign-in"));
