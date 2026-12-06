@@ -6,6 +6,8 @@ import type { ProfileRole } from "@/features/profile/types";
 import { ProfileAthleteCard } from "@/features/profile/components/profile-athlete-card";
 import { ProfileEditor } from "@/features/profile/components/profile-editor";
 import { ProfileSecurityCard } from "@/features/profile/components/profile-security-card";
+import { JoinCoachCard } from "@/features/coach-invitations/components/join-coach-card";
+import { previewInvitation, acceptInvitation } from "@/features/coach-invitations/actions/invitations";
 
 export function ProfilePage({ role }: { role: ProfileRole }) {
   return (
@@ -33,7 +35,19 @@ export function ProfilePage({ role }: { role: ProfileRole }) {
 async function AthleteSection({ role }: { role: ProfileRole }) {
   const profile = await getProfile(role);
   if (!profile) return null;
-  return <ProfileAthleteCard profile={profile} />;
+  return (
+    <>
+      <ProfileAthleteCard profile={profile} />
+      {role === "member" && (
+        <JoinCoachCard
+          key={profile.raw.coach?.id ?? "unassigned"}
+          coach={profile.raw.coach ?? null}
+          previewAction={previewInvitation}
+          acceptAction={acceptInvitation}
+        />
+      )}
+    </>
+  );
 }
 
 async function EditorSection({ role }: { role: ProfileRole }) {
