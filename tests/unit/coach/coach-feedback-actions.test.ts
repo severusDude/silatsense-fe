@@ -187,6 +187,8 @@ describe("coach feedback server actions", () => {
 
       expect(revalidatePath).toHaveBeenCalledWith("/coach/members");
       expect(revalidatePath).toHaveBeenCalledWith("/coach/members/mem-1");
+      expect(revalidatePath).toHaveBeenCalledWith("/coach/sessions/sess-1");
+      expect(revalidatePath).toHaveBeenCalledWith("/coach/members", "layout");
       expect(revalidatePath).toHaveBeenCalledWith("/coach/members/mem-1/riwayat");
     });
   });

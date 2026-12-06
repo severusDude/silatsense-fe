@@ -73,6 +73,8 @@ export async function saveFeedbackDraftAction(
     zDraftApiV1CoachSessionsSessionIdFeedbackDraftPutResponse.parse(data);
 
   revalidatePath("/coach/members");
+  revalidatePath(`/coach/sessions/${encodeURIComponent(parsed.data.sessionId)}`);
+  revalidatePath("/coach/members", "layout");
   if (parsed.data.memberId) {
     revalidatePath(`/coach/members/${parsed.data.memberId}`);
     revalidatePath(`/coach/members/${parsed.data.memberId}/riwayat`);

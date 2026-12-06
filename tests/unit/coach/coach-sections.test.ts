@@ -31,7 +31,7 @@ describe("coach sections", () => {
 
   it("renders pillar monitor with poin, sample label, barPercent, and dimmed target", () => {
     expect(pillarMonitor).toContain("Monitoring 4 Pilar Gerakan");
-    expect(pillarMonitor).toContain("Ambang target: Segera hadir");
+    expect(pillarMonitor).not.toContain("Ambang target: Segera hadir");
     expect(pillarMonitor).toContain("pillar.scoreLabel");
     expect(pillarMonitor).toContain("pillar.sampleLabel");
     expect(pillarMonitor).toContain("pillar.barPercent");

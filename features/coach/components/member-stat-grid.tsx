@@ -14,7 +14,7 @@ const statIcons = {
 export function MemberStatGrid({ stats }: { stats: CoachMemberStat[] }) {
   return (
     <section aria-label="Statistik binaan" className="grid grid-cols-2 gap-2.5">
-      {stats.map((stat) => {
+      {stats.filter((stat) => stat.valueAvailable).map((stat) => {
         const Icon = statIcons[stat.id] ?? Users;
         const isDimmed = !stat.valueAvailable;
         return (
@@ -36,9 +36,9 @@ export function MemberStatGrid({ stats }: { stats: CoachMemberStat[] }) {
             </CardHeader>
             <CardContent className="flex flex-col items-start gap-1.5">
               <p className={cn("text-lg font-bold tabular-nums", isDimmed && "text-muted-foreground")}>
-                {stat.valueAvailable ? stat.value : "Segera hadir"}
+                {stat.value}
               </p>
-              {stat.badge ? (
+              {stat.badge && stat.badgeAvailable ? (
                 <Badge
                   variant={stat.badgeAvailable ? "secondary" : "outline"}
                   className={!stat.badgeAvailable ? "text-muted-foreground border-dashed" : undefined}
@@ -46,7 +46,7 @@ export function MemberStatGrid({ stats }: { stats: CoachMemberStat[] }) {
                   {stat.badge}
                 </Badge>
               ) : null}
-              {stat.note ? (
+              {stat.note && stat.noteAvailable ? (
                 <p
                   className={cn(
                     "text-[11px]",

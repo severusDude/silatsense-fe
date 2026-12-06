@@ -7,7 +7,7 @@ export function MemberFeedbackCard({
   memberName,
   feedback,
 }: {
-  memberId: string;
+  memberId?: string;
   memberName: string;
   feedback: CoachMemberDetailViewModel["feedback"];
 }) {

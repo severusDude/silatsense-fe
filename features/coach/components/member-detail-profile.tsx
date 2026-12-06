@@ -27,21 +27,13 @@ export function MemberDetailProfile({ profile }: { profile: CoachMemberProfileVi
 
       <Card>
         <CardContent>
-          <dl className="grid grid-cols-3 gap-2.5">
+          <dl className="grid gap-2.5">
             <div className="flex flex-col items-center gap-0.5 text-center">
               <dt className="text-[11px] text-muted-foreground">Sabuk</dt>
               <dd className="text-xs font-bold">{profile.beltLabel}</dd>
               {profile.beltTargetLabel ? (
                 <span className="text-[10px] text-muted-foreground">{profile.beltTargetLabel}</span>
               ) : null}
-            </div>
-            <div className="flex flex-col items-center gap-0.5 text-center opacity-60">
-              <dt className="text-[11px] text-muted-foreground">Kehadiran</dt>
-              <dd className="text-xs font-bold text-muted-foreground">Segera hadir</dd>
-            </div>
-            <div className="flex flex-col items-center gap-0.5 text-center opacity-60">
-              <dt className="text-[11px] text-muted-foreground">Agregat</dt>
-              <dd className="text-xs font-bold text-muted-foreground">Segera hadir</dd>
             </div>
           </dl>
         </CardContent>
@@ -52,9 +44,6 @@ export function MemberDetailProfile({ profile }: { profile: CoachMemberProfileVi
           <p className="text-xs text-muted-foreground">
             {profile.scoredSessionCount} sesi dinilai
           </p>
-          <Badge variant="outline" className="border-dashed text-muted-foreground">
-            Segera hadir
-          </Badge>
         </CardContent>
       </Card>
     </section>

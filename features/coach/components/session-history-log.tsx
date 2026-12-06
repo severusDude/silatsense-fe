@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { META_BADGE_VARIANT } from "@/components/shared/silat-reference";
 import type { CoachMemberHistoryItem } from "@/features/coach/types";
+import { sessionReviewHref } from "@/features/coach/session-review";
 
 export function SessionHistoryLog({
   history,
@@ -42,9 +43,10 @@ export function SessionHistoryLog({
                     <p className="text-[11px] text-muted-foreground">{session.subtitle}</p>
                   ) : null}
                 </CardHeader>
-                <CardContent className="flex items-center justify-between gap-2">
+                <CardContent className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold tabular-nums">{session.scoreLabel}</span>
                   <Badge variant={session.statusVariant}>{session.statusLabel}</Badge>
+                  <Link href={sessionReviewHref(session.id)} className={buttonVariants({ variant: "outline", size: "sm", className: "w-full" })}>Buka sesi / ulas</Link>
                 </CardContent>
               </Card>
             </li>
@@ -56,7 +58,7 @@ export function SessionHistoryLog({
         href={`/coach/members/${memberId}/riwayat`}
         className={buttonVariants({ variant: "ghost", size: "sm", className: "w-full" })}
       >
-        Buku Semua Riwayat Atlet <ChevronRight data-icon="inline-end" />
+        Buka Semua Riwayat Atlet <ChevronRight data-icon="inline-end" />
       </Link>
     </section>
   );
