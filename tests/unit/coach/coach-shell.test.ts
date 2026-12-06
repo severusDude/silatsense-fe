@@ -6,10 +6,10 @@ const topNav = readFileSync("features/coach/components/coach-top-nav.tsx", "utf8
 const header = readFileSync("features/coach/components/coach-header.tsx", "utf8");
 
 describe("coach shell", () => {
-  it("exposes four tabs with Profil linking to the shared /profil route", () => {
+  it("exposes working tabs without the unimplemented report route", () => {
     expect(bottomNav).toContain('"/coach"');
     expect(bottomNav).toContain('"/coach/members"');
-    expect(bottomNav).toContain("Laporan");
+    expect(bottomNav).not.toContain("/coach/laporan");
     expect(bottomNav).toContain('"/profil"');
   });
 
@@ -26,9 +26,8 @@ describe("coach shell", () => {
     expect(header).toContain(
       "Ringkasan performa latihan mandiri dan monitoring kinematika atlet binaan UKM UNSIL.",
     );
-    expect(header).toContain("Unduh Rapor Tim (PDF)");
-    expect(header).toContain("Segera hadir");
-    expect(header).toContain("GET /coach/report");
+    expect(header).not.toContain("Unduh Rapor Tim (PDF)");
+    expect(header).not.toContain("Segera hadir");
     expect(header).not.toContain("5 atlet");
     expect(header).not.toContain("Portal");
   });

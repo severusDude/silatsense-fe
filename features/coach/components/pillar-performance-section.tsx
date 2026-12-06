@@ -1,6 +1,5 @@
-import { ChevronRight, Footprints, Hand, PersonStanding, Shield } from "lucide-react";
+import { Footprints, Hand, PersonStanding, Shield } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { META_BADGE_VARIANT } from "@/components/shared/silat-reference";
 import type { CoachMemberPillarViewModel } from "@/features/coach/types";
@@ -46,16 +45,6 @@ export function PillarPerformanceSection({ pillars }: { pillars: CoachMemberPill
         })}
       </div>
 
-      <span
-        aria-disabled="true"
-        className={buttonVariants({
-          variant: "ghost",
-          size: "sm",
-          className: "w-full cursor-not-allowed opacity-60",
-        })}
-      >
-        Lihat semua (Segera hadir) <ChevronRight data-icon="inline-end" />
-      </span>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -33,13 +33,15 @@ export function MemberFeedbackForm({
   memberName,
   feedback,
 }: {
-  memberId: string;
+  memberId?: string;
   memberName: string;
   feedback: CoachMemberDetailViewModel["feedback"];
 }) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentDraftVersion, setCurrentDraftVersion] = useState(feedback.draftVersion);
+  const submitting = useRef(false);
+  const publishIntent = useRef<{ fingerprint: string; key: string } | null>(null);
 
   const {
     register,
@@ -59,8 +61,16 @@ export function MemberFeedbackForm({
 
   const selectedDecision = useWatch({ control, name: "decision" });
 
+  useEffect(() => {
+    startTransition(() => {
+      setCurrentDraftVersion(feedback.draftVersion);
+      reset({ decision: feedback.decision ?? "approved", note: feedback.note ?? "" });
+    });
+  }, [feedback, reset]);
+
   const onDraft = async () => {
-    if (!feedback.sessionId) return;
+    if (!feedback.sessionId || submitting.current) return;
+    submitting.current = true;
     setIsSubmitting(true);
     try {
       const values = getValues();
@@ -95,12 +105,14 @@ export function MemberFeedbackForm({
     } catch {
       toast.error("Gagal menyimpan draf ulasan.");
     } finally {
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };
 
   const onPublish = async (data: FeedbackFormData) => {
-    if (!feedback.sessionId) return;
+    if (!feedback.sessionId || submitting.current) return;
+    submitting.current = true;
     setIsSubmitting(true);
     try {
       let draftVersion = currentDraftVersion;
@@ -127,9 +139,14 @@ export function MemberFeedbackForm({
 
         draftVersion = draftRes.data.version;
         setCurrentDraftVersion(draftVersion);
+        reset(data, { keepDirty: false });
       }
 
-      const idempotencyKey = crypto.randomUUID();
+      const fingerprint = `${feedback.sessionId}:${feedback.reviewRevision}:${draftVersion}`;
+      if (publishIntent.current?.fingerprint !== fingerprint) {
+        publishIntent.current = { fingerprint, key: crypto.randomUUID() };
+      }
+      const idempotencyKey = publishIntent.current.key;
       const pubRes = await publishReviewAction({
         sessionId: feedback.sessionId,
         memberId,
@@ -153,12 +170,14 @@ export function MemberFeedbackForm({
     } catch {
       toast.error("Gagal mempublikasikan ulasan.");
     } finally {
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit(onPublish)} className="flex flex-col gap-(--card-spacing)">
+    <form onSubmit={(event) => { void handleSubmit(onPublish)(event); }} className="flex flex-col gap-(--card-spacing)">
+      <fieldset disabled={isSubmitting} className="contents">
       <CardContent className="flex flex-col gap-3">
         <Field data-invalid={errors.decision !== undefined}>
           <FieldLabel>Keputusan Evaluasi</FieldLabel>
@@ -198,20 +217,21 @@ export function MemberFeedbackForm({
         </Field>
       </CardContent>
 
-      <CardFooter className="gap-2">
+      <CardFooter className="flex-wrap gap-2">
         <Button
           type="button"
           variant="outline"
           onClick={onDraft}
           disabled={isSubmitting}
-          className="flex-1"
+          className="min-w-0 flex-1"
         >
           Simpan Draft
         </Button>
-        <Button type="submit" disabled={isSubmitting} className="flex-1">
+        <Button type="submit" disabled={isSubmitting} className="min-w-0 flex-1 px-3 text-xs sm:text-sm">
           <Send data-icon="inline-start" /> Kirim ke Member
         </Button>
       </CardFooter>
+      </fieldset>
     </form>
   );
 }

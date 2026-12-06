@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { getPose } from "@/features/member/data/get-pose";
 import { PoseVideoPlayer } from "@/features/member/components/pose-video-player";
@@ -27,9 +26,6 @@ export async function LatestEvaluationSection({
         <Card size="sm" className="opacity-60 bg-muted/20 border border-dashed border-border/80">
           <CardContent className="flex flex-col items-center justify-center py-6 text-center">
             <p className="text-xs text-muted-foreground">Belum ada sesi evaluasi kinematika.</p>
-            <Badge variant="outline" className="mt-2 border-dashed">
-              Segera hadir
-            </Badge>
           </CardContent>
         </Card>
       </section>
@@ -58,10 +54,6 @@ export async function LatestEvaluationSection({
                   ? "Belum dapat dinilai"
                   : `${formatPosturePoints(assessment.points)}/${assessment.maxPoints ?? 100} poin`}
             </p>
-          </div>
-          <div className="flex flex-col items-end gap-0.5">
-            <p className="text-xs text-muted-foreground opacity-60">Target: Segera hadir</p>
-            <p className="text-[11px] text-muted-foreground opacity-60">Selisih: Segera hadir</p>
           </div>
         </CardContent>
       </Card>

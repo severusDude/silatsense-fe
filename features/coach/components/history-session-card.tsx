@@ -1,4 +1,7 @@
 import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
+import { sessionReviewHref } from "@/features/coach/session-review";
 import { Card, CardFooter, CardHeader } from "@/components/ui/card";
 import { META_BADGE_VARIANT } from "@/components/shared/silat-reference";
 import type { CoachMemberHistoryItem } from "@/features/coach/types";
@@ -24,7 +27,8 @@ export function HistorySessionCard({ session }: { session: CoachMemberHistoryIte
           <p className="text-[10px] text-muted-foreground">{session.subtitle}</p>
         ) : null}
       </CardHeader>
-      <CardFooter className="justify-end gap-2">
+      <CardFooter className="flex-wrap justify-between gap-2">
+        <Link href={sessionReviewHref(session.id)} className={buttonVariants({ variant: "outline", size: "sm" })}>Buka sesi / ulas</Link>
         <Badge variant={session.statusVariant}>{session.statusLabel}</Badge>
       </CardFooter>
     </Card>
