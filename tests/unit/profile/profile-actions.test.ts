@@ -6,6 +6,7 @@ import {
   updateMemberProfileApiV1MemberProfilePatch,
 } from "@/api";
 import { getAccessToken } from "@/features/auth/data/session";
+import { clearSessionCookies } from "@/features/auth/data/session-cookies";
 import { changePasswordAction } from "@/features/profile/actions/change-password";
 import { updateProfileAction } from "@/features/profile/actions/update-profile";
 
@@ -21,6 +22,7 @@ vi.mock("@/api", () => ({
 vi.mock("@/features/auth/data/session", () => ({
   getAccessToken: vi.fn(),
 }));
+vi.mock("@/features/auth/data/session-cookies", () => ({ clearSessionCookies: vi.fn() }));
 
 describe("updateProfileAction", () => {
   beforeEach(() => {
@@ -182,6 +184,7 @@ describe("changePasswordAction", () => {
       expect(result.error.fieldErrors?.newPassword).toContain("harus berbeda");
     }
     expect(memberPasswordApiV1MemberPasswordPatch).not.toHaveBeenCalled();
+    expect(clearSessionCookies).not.toHaveBeenCalled();
     expect(coachPasswordApiV1CoachPasswordPatch).not.toHaveBeenCalled();
   });
 
@@ -278,6 +281,7 @@ describe("changePasswordAction", () => {
     expect(memberPasswordApiV1MemberPasswordPatch).not.toHaveBeenCalled();
 
     expect(result.ok).toBe(true);
+    expect(clearSessionCookies).toHaveBeenCalledTimes(1);
     if (result.ok) {
       expect(result.data.success).toBe(true);
     }
@@ -301,5 +305,14 @@ describe("changePasswordAction", () => {
     if (!result.ok) {
       expect(result.error.message).toBe("Kata sandi saat ini salah");
     }
+    expect(clearSessionCookies).not.toHaveBeenCalled();
+  });
+
+  it("retains cookies when no successful HTTP response was received", async () => {
+    vi.mocked(getAccessToken).mockResolvedValue("mock-jwt-token");
+    vi.mocked(memberPasswordApiV1MemberPasswordPatch).mockResolvedValue({ data: undefined, error: undefined, response: undefined } as never);
+    const result = await changePasswordAction({ currentPassword: "OldPassword123!", newPassword: "NewPassword123!", confirmPassword: "NewPassword123!" });
+    expect(result.ok).toBe(false);
+    expect(clearSessionCookies).not.toHaveBeenCalled();
   });
 });

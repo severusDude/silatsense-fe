@@ -18,9 +18,8 @@ describe("profile server cards", () => {
     // Assert
     expect(src).toContain('role="img"');
     expect(src).toContain("profile.initials");
-    expect(src).toContain("Coming soon");
-    expect(src).toContain("Camera");
-    expect(src).toContain("TODO: wire avatar upload");
+    expect(src).not.toContain("Coming soon");
+    expect(src).not.toContain("Ubah foto profil");
     expect(src).not.toContain("Logout");
     expect(src).not.toContain("Batal");
   });
@@ -30,10 +29,10 @@ describe("profile server cards", () => {
     const src = athleteSrc();
 
     // Assert
-    expect(src).toContain("profile.sessionStat.isAvailable");
-    expect(src).toContain("profile.sessionStat.label");
-    expect(src).toContain("profile.sessionStat.value");
-    expect(src).toContain("profile.sessionStat.badge");
+    expect(src).toContain("stat.isAvailable");
+    expect(src).toContain("stat.label");
+    expect(src).toContain("stat.value");
+    expect(src).not.toContain("Coming soon");
   });
 
   it("keeps server cards flex-only with member copy and coach label swap", () => {
@@ -44,7 +43,7 @@ describe("profile server cards", () => {
     expect(src).toContain("Peran & Divisi");
     expect(src).not.toContain("absolute");
     expect(securitySrc()).not.toContain("absolute");
-    expect(src).toContain("Pelatih Kepala UKM");
+    expect(src).toContain("profile.roleLabel");
   });
 
   it("wires Ubah Kata Sandi to ChangePasswordDialog with role forwarding", () => {
@@ -121,7 +120,7 @@ describe("profile client islands", () => {
     expect(src).toContain("Divisi / Perguruan");
     expect(src).toContain("Email Akun Pelatih");
     expect(src).toContain("Nomor Induk Mahasiswa terdaftar permanen");
-    expect(src).toContain("Ubah email melalui menu verifikasi keamanan akun");
+    expect(src).toContain("Email & Pemulihan Akun");
     expect(src).toContain("readOnly");
   });
 
