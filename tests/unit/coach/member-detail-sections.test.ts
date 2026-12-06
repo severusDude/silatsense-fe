@@ -26,8 +26,8 @@ describe("member detail sections", () => {
     expect(pilar).toContain("Performa 4 Pilar Dasar");
     expect(pilar).toContain("4 Pilar");
     expect(pilar).toContain('size="sm"');
-    expect(pilar).toContain("Lihat semua");
-    expect(pilar).toContain("Segera hadir");
+    expect(pilar).not.toContain("Lihat semua");
+    expect(pilar).not.toContain("Segera hadir");
     expect(pilar).not.toContain("<CardFooter");
     expect(pilar).not.toContain("<CardAction");
   });

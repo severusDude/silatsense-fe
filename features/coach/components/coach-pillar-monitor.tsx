@@ -1,7 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
-  CardAction,
   CardContent,
   CardHeader,
   CardTitle,
@@ -13,11 +12,6 @@ export function CoachPillarMonitor({ pillars }: { pillars: CoachPillar[] }) {
     <Card>
       <CardHeader>
         <CardTitle>Monitoring 4 Pilar Gerakan</CardTitle>
-        <CardAction>
-          <Badge variant="outline" className="opacity-60">
-            Ambang target: Segera hadir
-          </Badge>
-        </CardAction>
       </CardHeader>
       <CardContent>
         <ul className="flex flex-col gap-3">

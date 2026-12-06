@@ -20,7 +20,7 @@ const statIcons = {
 export function CoachStatGrid({ stats }: { stats: CoachDashboardStat[] }) {
   return (
     <section aria-label="Statistik tim" className="grid grid-cols-2 gap-2.5">
-      {stats.map((stat) => {
+      {stats.filter((stat) => stat.valueAvailable || stat.value === "Belum ada isu").map((stat) => {
         const Icon = statIcons[stat.id] ?? Users;
         const isUnsupportedValue = !stat.valueAvailable;
 
@@ -42,43 +42,28 @@ export function CoachStatGrid({ stats }: { stats: CoachDashboardStat[] }) {
               >
                 {stat.value}
               </p>
-              {stat.badge ? (
+              {stat.badge && stat.badgeAvailable !== false ? (
                 <Badge
-                  variant={
-                    stat.badgeAvailable === false
-                      ? "outline"
-                      : stat.id === "akurasi-tim"
-                        ? "outline"
-                        : "secondary"
-                  }
-                  className={stat.badgeAvailable === false ? "opacity-60" : undefined}
+                  variant={stat.id === "akurasi-tim" ? "outline" : "secondary"}
                 >
                   {stat.badge}
                 </Badge>
               ) : null}
-              {stat.note ? (
+              {stat.note && stat.noteAvailable !== false ? (
                 <p
-                  className={`text-[11px] ${
-                    stat.noteAvailable === false
-                      ? "text-muted-foreground opacity-60"
-                      : "text-muted-foreground"
-                  }`}
+                  className="text-[11px] text-muted-foreground"
                 >
                   {stat.note}
                 </p>
               ) : null}
             </CardContent>
-            {stat.footerLeft && stat.footerRight ? (
+            {stat.footerLeft && stat.footerRight && stat.footerRightAvailable !== false ? (
               <CardFooter className="flex-row items-center justify-between gap-2">
                 <span className="truncate text-[11px] text-muted-foreground">
                   {stat.footerLeft}
                 </span>
                 <span
-                  className={`shrink-0 text-[11px] font-bold tabular-nums ${
-                    stat.footerRightAvailable === false
-                      ? "font-normal text-muted-foreground opacity-60"
-                      : ""
-                  }`}
+                  className="shrink-0 text-[11px] font-bold tabular-nums"
                 >
                   {stat.footerRight}
                 </span>
