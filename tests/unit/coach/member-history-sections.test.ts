@@ -28,7 +28,8 @@ describe("member history sections", () => {
     expect(card).toContain("session.statusVariant");
     expect(card).toContain("session.statusLabel");
     expect(card).toContain("<CardFooter");
-    expect(card).not.toContain("href=");
+    expect(card).toContain("sessionReviewHref(session.id)");
+    expect(card).toContain("Buka sesi / ulas");
   });
 
   it("paginates via cursor links with Muat Lebih Banyak and Kembali ke Awal", () => {

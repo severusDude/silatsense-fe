@@ -78,6 +78,9 @@ export async function publishReviewAction(
     zPublishApiV1CoachSessionsSessionIdReviewsPostResponse.parse(data);
 
   revalidatePath("/coach/members");
+  revalidatePath(`/coach/sessions/${encodeURIComponent(parsed.data.sessionId)}`);
+  revalidatePath("/coach/members", "layout");
+  revalidatePath("/coach");
   if (parsed.data.memberId) {
     revalidatePath(`/coach/members/${parsed.data.memberId}`);
     revalidatePath(`/coach/members/${parsed.data.memberId}/riwayat`);
