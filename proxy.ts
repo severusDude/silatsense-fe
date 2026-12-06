@@ -8,7 +8,7 @@ import {
   extractCookieValue,
   getCookieBaseOptions,
 } from "./features/auth/data/session-cookies";
-import { isAuthRoute, isProtectedRoute, shouldRefresh } from "./features/auth/data/proxy-refresh";
+import { isProtectedRoute, shouldRefresh } from "./features/auth/data/proxy-refresh";
 
 export const config = {
   matcher: [
@@ -108,9 +108,9 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     return NextResponse.redirect(signInUrl);
   }
 
-  if (isAuthRoute(pathname) && hasValidAuth) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
-  }
+  // Cookie presence cannot prove a session is valid: password reset revokes
+  // even unexpired access tokens. Keep login reachable when AuthGate rejects
+  // one of those tokens, rather than bouncing back to the protected page.
 
   return response;
 }
