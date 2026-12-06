@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Controller, useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -15,7 +16,7 @@ import { signInSchema, type SignInInput } from "@/features/auth/schemas";
 import { signInAction } from "@/features/auth/actions/sign-in";
 import type { AuthSuccessResult } from "@/features/auth/types";
 
-export function SignInForm() {
+export function SignInForm({ onSignedIn }: { onSignedIn?: () => void } = {}) {
   const router = useRouter();
 
   const { control, handleSubmit, setError } = useForm<SignInInput>({
@@ -46,6 +47,7 @@ export function SignInForm() {
       return res.data;
     },
     onSuccess: (data) => {
+      if (onSignedIn) { onSignedIn(); router.refresh(); return; }
       router.replace(data.redirectTo);
       router.refresh();
     },
@@ -91,9 +93,9 @@ export function SignInForm() {
         autoComplete="current-password"
       />
       <div className="flex justify-end">
-        <button type="button" className="text-xs font-medium text-primary hover:underline">
+        <Link href="/forgot-password" className="text-xs font-medium text-primary hover:underline">
           Lupa sandi?
-        </button>
+        </Link>
       </div>
       <Controller
         name="rememberMe"

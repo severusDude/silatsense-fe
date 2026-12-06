@@ -114,7 +114,7 @@ export function ProfileBiodataForm({
                     />
                   </InputGroup>
                   <FieldDescription>
-                    Ubah email melalui menu verifikasi keamanan akun
+                    Kelola email pada bagian Email & Pemulihan Akun di bawah.
                   </FieldDescription>
                 </Field>
               )}
@@ -160,7 +160,7 @@ export function ProfileBiodataForm({
                     />
                   </InputGroup>
                   <FieldDescription>
-                    Ubah email melalui menu verifikasi keamanan akun
+                    Kelola email pada bagian Email & Pemulihan Akun di bawah.
                   </FieldDescription>
                 </Field>
               )}

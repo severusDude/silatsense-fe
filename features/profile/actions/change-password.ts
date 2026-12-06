@@ -1,6 +1,7 @@
 "use server";
 
 import "server-only";
+import { clearSessionCookies } from "@/features/auth/data/session-cookies";
 
 import {
   coachPasswordApiV1CoachPasswordPatch,
@@ -61,13 +62,14 @@ export async function changePasswordAction(
     throwOnError: false,
   });
 
-  if (error || (response && response.status >= 400)) {
+  if (error || !response?.ok) {
     return {
       ok: false,
       error: normalizeApiError(error, response),
     };
   }
 
+  await clearSessionCookies();
   return {
     ok: true,
     data: { success: true },

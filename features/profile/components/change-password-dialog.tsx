@@ -64,9 +64,10 @@ export function ChangePasswordDialog({
         return;
       }
 
-      toast.success("Kata sandi berhasil diperbarui");
+      toast.success("Kata sandi berhasil diperbarui. Silakan masuk kembali.");
       reset();
       onOpenChange(false);
+      router.replace("/sign-in");
       router.refresh();
     });
   };
