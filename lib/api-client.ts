@@ -41,6 +41,14 @@ export type NormalizedApiError = {
 };
 
 export function normalizeApiError(error: unknown, response?: Response): NormalizedApiError {
+  // 429 also represents upload quota and queue capacity, not just rate limits.
+  // Preserve the backend's domain error before applying a status-only fallback.
+  if (typeof error === "object" && error !== null && "code" in error && "detail" in error
+    && typeof error.code === "string" && error.code.trim()
+    && typeof error.detail === "string" && error.detail.trim()) {
+    return { code: error.code, message: error.detail };
+  }
+
   if (response?.status === 429) {
     return {
       message: "Terlalu banyak percobaan. Coba lagi sebentar.",

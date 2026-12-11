@@ -61,6 +61,14 @@ describe("normalizeApiError", () => {
     expect(res.code).toBe("RATE_LIMITED");
   });
 
+  it("preserves upload quota errors instead of reporting excessive attempts", () => {
+    const res = normalizeApiError({
+      code: "quota_exceeded",
+      detail: "Kuota video atau antrean latihan penuh.",
+    }, new Response(null, { status: 429 }));
+    expect(res).toEqual({ code: "quota_exceeded", message: "Kuota video atau antrean latihan penuh." });
+  });
+
   it("handles network/unknown error gracefully", () => {
     const res = normalizeApiError(null);
     expect(res.message).toBe("Tidak dapat terhubung ke server");
