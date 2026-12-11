@@ -8,6 +8,15 @@ const fetcher = vi.fn();
 beforeEach(() => { fetcher.mockReset(); vi.stubGlobal("fetch", fetcher); });
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 describe("authenticated upload metadata actions", () => {
+ it("reports a full upload quota without retrying ticket allocation", async () => {
+   fetcher.mockResolvedValueOnce(Response.json(config)).mockResolvedValueOnce(Response.json({
+     code: "quota_exceeded", detail: "Kuota video atau antrean latihan penuh.",
+   }, { status: 429 }));
+   expect(await initUpload(input, "stable-key")).toEqual({ ok: false, error: {
+     code: "quota_exceeded", message: "Kuota video atau antrean latihan penuh.",
+   } });
+   expect(fetcher).toHaveBeenCalledTimes(2);
+ });
  it("validates metadata before contacting backend", async () => { expect((await initUpload({ ...input, sha256: "bad" }, "key")).ok).toBe(false); expect(fetcher).not.toHaveBeenCalled(); });
  it("rejects missing or mismatched target according to record-config", async () => {
    fetcher.mockImplementation(async () => Response.json(config));
